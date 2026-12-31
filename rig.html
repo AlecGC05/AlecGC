@@ -29,7 +29,11 @@
 <main id="main" class="wrap">
 <div class="top">
 <h1>Thrust vector control rig</h1>
+<div>
 <p>A tabletop exhibit where a ducted fan on a servo gimbal balances a rocket that would otherwise fall over. You can fly it with a joystick, or let the controller do it.</p>
+<p class="more"><a class="button" href="https://alecgc05.github.io/tvc-showcase/">See the full project showcase</a></p>
+<p class="aside">This page is the short version. The showcase has the longer video, more of the engineering, and photos from the first cardboard model to the final rig.</p>
+</div>
 </div>
 
 <div class="lead bleed playable"><video src="img/rig-clip.mp4" poster="img/rig-poster.webp" width="1180" height="664" autoplay muted loop playsinline data-loop aria-label="The rocket rig in its clear case. Someone flies it with the joystick, then the controller takes over and holds it upright."></video></div>
@@ -42,13 +46,54 @@
 </dl>
 
 <section class="part">
+<h2>Try it</h2>
+<div>
+<p>This is a simulation of our rig. The rocket starts out leaning on its guard, just like the real one. Swing the fan to stand it up, then keep it within 10 degrees of upright. Drag the joystick, or hold the left and right arrow keys.</p>
+<p>The checkered mark is the center of gravity. It's 24 mm above the red pivot, which is why the rocket wants to fall.</p><div class="fly" hidden>
+<div class="fly-head">
+<div class="modes"><button type="button" data-mode="you">You fly</button><button type="button" data-mode="computer">Computer flies</button><button type="button" data-mode="both">You vs computer</button></div>
+<label><input type="checkbox" data-fly="slow"> Half speed</label>
+<p class="say"><strong data-fly="note" role="status">Pick a mode to start</strong> <span data-fly="clock"></span></p>
+</div>
+<div class="fly-stage">
+<svg viewBox="-190 -212 380 432" role="img" aria-label="A rocket on a pivot between two guards, with a fan at its tail that swings to steer it">
+<path class="wedge" d="M0 0L-34.7 -197A200 200 0 0 1 34.7 -197Z"/>
+<path class="stand" d="M-150 214H150M0 214V0M-104 214V-86M104 214V-86"/>
+<path class="rest" d="M-104 -104V-62M104 -104V-62"/>
+<g data-fly="rocket" transform="rotate(-30)">
+<g data-fly="fan" transform="translate(0 109)">
+<g data-fly="jet" transform="scale(1 0)"><path class="flame" d="M-18 20Q-20 66 0 112Q20 66 18 20Z"/><path class="core" d="M-9 20Q-10 46 0 74Q10 46 9 20Z"/></g>
+<path class="duct" d="M-22 -14H22L19 30H-19Z"/>
+</g>
+<path class="fin" d="M-34 44L-62 92V112L-34 98ZM34 44L62 92V112L34 98Z"/>
+<path class="hull" d="M0 -185C24 -160 34 -128 34 -92V102H-34V-92C-34 -128 -24 -160 0 -185Z"/>
+<path class="fin" d="M0 -185C16 -168 26 -149 31 -127H-31C-26 -149 -16 -168 0 -185Z"/>
+<circle class="glass" cy="-88" r="13"/>
+<g transform="translate(0 -24)"><circle class="cg" r="9"/><path class="mark" d="M0 0V-9A9 9 0 0 1 9 0ZM0 0V9A9 9 0 0 1 -9 0Z"/></g>
+</g>
+<circle class="pin" r="6"/>
+</svg>
+<div class="stick" data-fly="stick" role="slider" tabindex="0" aria-label="Joystick" aria-valuemin="-90" aria-valuemax="90" aria-valuenow="0" aria-disabled="true"><span data-fly="knob"></span></div>
+<p class="ends"><span>Turn left</span><span>Turn right</span></p>
+</div>
+<div class="fly-data">
+<dl><div><dt>Tilt</dt><dd data-fly="tilt">−30°</dd></div><div><dt>Fan angle</dt><dd data-fly="angle">0°</dd></div><div><dt>Upright</dt><dd data-fly="share">0%</dd></div></dl>
+<svg class="plot" data-fly="graph" role="img" aria-label="Graph of the rocket's tilt over time"></svg>
+<p class="keys"><span data-fly="key-you"><i class="you"></i>You</span><span data-fly="key-pc"><i class="pc"></i>Computer, simulated</span><span data-fly="key-real"><i class="real"></i>Real rig, one logged run</span></p>
+<div class="table" data-fly="results" hidden></div>
+</div>
+</div><noscript><p>The demo needs JavaScript.</p></noscript><p class="aside">The flying modes, turn lengths, controller gains, update rates, guards and servo speed are the rig's. The weight, balance point and inertia come from CAD. We never measured the cable stiffness, friction, thrust or fan lag on the finished rig, so those were adjusted until the simulation matched the logged run. The match is a fit, not a prediction. The fan also starts and stops faster here.</p>
+</div>
+</section>
+
+<section class="part">
 <h2>Problem</h2>
 <div>
 <div class="beside">
 <div>
 <p>The brief asked for an exhibit that lets visitors feel how a rocket steers by aiming its thrust. It had to react to the joystick, recover on its own, and run without staff.</p>
 <p>Our rocket sits on a pivot below its center of gravity, so it falls over if you leave it alone. The only thing holding it up is the fan at its tail.</p>
-<p>This was a class project for a made-up client. It was never built for or shown at a science center. The <a href="https://alecgc05.github.io/tvc-showcase/">full project site</a> has the longer video and the rest of the team's work.</p>
+<p>This was a class project for a made-up client. It was never built for or shown at a science center.</p>
 </div>
 <figure>
 <a class="zoom" href="img/rig-bench.webp"><img src="img/rig-bench.webp" width="845" height="809" alt="The rocket on its pivot during bench testing, covered in wiring, with the ducted fan at the bottom" loading="lazy"></a>
@@ -202,7 +247,7 @@ Each dot is one run from a 30 degree lean: the time until the rocket stayed with
 </ul><figure class="small sheet">
 <a class="zoom" href="img/rig-fbd-later.webp"><img src="img/rig-fbd-later.webp" width="1400" height="1792" alt="Later handwritten free-body diagram that adds a spring at the pivot and the reaction moment from the fan, with the new equation of motion" loading="lazy"></a>
 <figcaption>My later model, which adds the cables and the push from swinging the fan. We didn't use it on the rig, and it hasn't been tested.</figcaption>
-</figure>
+</figure><p style="margin-top: 28px">There is more in the <a href="https://alecgc05.github.io/tvc-showcase/">full project showcase</a>.</p>
 </div>
 </section>
 
@@ -247,5 +292,6 @@ Each dot is one run from a 30 degree lean: the time until the rocket stayed with
 </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/rig-demo.js"></script>
 </body>
 </html>
