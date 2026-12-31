@@ -1,5 +1,7 @@
-// Two small things: a pause button on silent clips, and click-to-enlarge pictures.
-// Without JavaScript the clips still play and each picture opens on its own.
+// Three small things: a pause button on silent clips, click-to-enlarge pictures,
+// and an Email button that shows the address and copies it.
+// Without JavaScript the clips still play, each picture opens on its own,
+// and the address is still written out at the bottom of every page.
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -31,5 +33,23 @@ document.querySelectorAll('a.zoom').forEach((link) => {
     large.src = link.getAttribute('href');
     large.alt = small.alt;
     box.showModal();
+  });
+});
+
+document.querySelectorAll('button[data-email]').forEach((button) => {
+  const note = button.parentElement.querySelector('[role=status]');
+  let timer;
+  button.addEventListener('click', async () => {
+    button.textContent = button.dataset.email;
+    try {
+      await navigator.clipboard.writeText(button.dataset.email);
+      note.textContent = 'Copied';
+    } catch {
+      // Copying was blocked, so select the address for the visitor instead.
+      getSelection().selectAllChildren(button);
+      note.textContent = '';
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => { note.textContent = ''; }, 3000);
   });
 });
