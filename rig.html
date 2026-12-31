@@ -10,9 +10,8 @@
 <meta property="og:image" content="https://alecgc05.github.io/AlecGC/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -210,22 +209,12 @@
 <section class="part">
 <h2>Result</h2>
 <div>
-<figure>
-<figcaption style="max-width: none"><strong class="finding">5 of 5 recoveries, 1.2 seconds on average</strong>
-Each dot is one run from a 30 degree lean: the time until the rocket stayed within 10 degrees of upright. Measured on the rig.</figcaption>
-<div class="runs" role="img" aria-label="Five recovery times on a line from 0 to 3 seconds: 1.0, 1.0, 1.1, 1.1 and 1.8 seconds. The goal was under 3 seconds.">
-<span class="axis"></span><span class="goal"></span>
-<i style="left: 31.25%; bottom: calc(42px + 0 * var(--step))"></i><i style="left: 31.25%; bottom: calc(42px + 1 * var(--step))"></i><i style="left: 34.375%; bottom: calc(42px + 0 * var(--step))"></i><i style="left: 34.375%; bottom: calc(42px + 1 * var(--step))"></i><i style="left: 56.25%; bottom: calc(42px + 0 * var(--step))"></i>
-<span style="left: 32.8%; bottom: calc(46px + 2 * var(--step)); transform: translateX(-50%); white-space: nowrap">Four runs, 1.0 to 1.1 s</span>
-<span style="left: calc(56.25% + var(--dot) / 2 + 8px); bottom: 40px; width: 4.6em">Slowest, 1.8 s</span>
-<span style="right: max(0px, calc(6.25% - 2.1em)); bottom: 112px; white-space: nowrap; font-weight: 600">Goal, 3 s</span>
-<span class="tick" style="left: 0; transform: none">0 s</span><span class="tick" style="left: 31.25%">1</span><span class="tick" style="left: 62.5%">2</span><span class="tick" style="left: 93.75%">3</span>
-</div>
-</figure>
+<strong class="finding">5 of 5 recoveries, 1.2 seconds on average</strong>
+<p>Every run started from a 30 degree lean. The time is how long it took the rocket to get within 10 degrees of upright and stay there.</p>
 <div class="table"><table>
 <thead><tr><th>Goal</th><th>Result</th><th>How we know</th></tr></thead>
 <tbody>
-<tr><td>Recover from a 30 degree lean in under 3 seconds, 4 times out of 5</td><td>5 out of 5</td><td>Measured by the rig</td></tr>
+<tr><td>Recover from a 30 degree lean in under 3 seconds, 4 times out of 5</td><td>5 out of 5, in 1.0 to 1.8 seconds</td><td>Measured by the rig</td></tr>
 <tr><td>Run 20 sessions in a row with no reset</td><td>20 in a row</td><td>Counted, with us acting as the visitors</td></tr>
 <tr><td>Fan responds to the joystick within 0.25 seconds</td><td>Responds right away</td><td>Judged from video, not timed</td></tr>
 </tbody>
