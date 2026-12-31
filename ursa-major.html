@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ursa Major | Alec Garcia-Caceres</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 6 ft wingspan RC aircraft for the 2024-25 AIAA Design/Build/Fly competition. I led the structures subteam.">
+<meta property="og:title" content="Ursa Major | Alec Garcia-Caceres">
+<meta property="og:description" content="A 6 ft wingspan RC aircraft for the 2024-25 AIAA Design/Build/Fly competition. I led the structures subteam.">
+<meta property="og:image" content="https://alecgc05.github.io/AlecGC/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap bar">
+<a href="index.html">Alec Garcia-Caceres</a>
+<nav class="links" aria-label="Main">
+<a href="index.html#projects">Projects</a>
+<a class="button" href="Alec-Garcia-Caceres-Resume.pdf">Resume</a>
+<a href="https://linkedin.com/in/alec-gc">LinkedIn</a>
+<a href="mailto:alec.garcia.caceres@gmail.com">Email</a>
+</nav>
+</header>
+<main id="main" class="wrap">
+<div class="top">
+<h1>Ursa Major</h1>
+<p>A 6 ft wingspan RC aircraft our team designed, built and flew for the <span class='nowrap'>2024-25</span> AIAA Design/Build/Fly competition. I led the structures subteam.</p>
+</div>
+
+<figure class="lead bleed" style="margin-top: 0"><img src="img/ursa-hold.webp" width="2000" height="1328" alt="Alec standing in the desert, holding Ursa Major, a red, white and green RC aircraft"></figure>
+
+<dl class="facts">
+<div><dt>When</dt><dd>2024-25 season</dd></div>
+<div><dt>Team</dt><dd>WashU's Design/Build/Fly team</dd></div>
+<div><dt>My part</dt><dd>Led the structures subteam: CAD, FEA, hand calculations, laser-cut parts and work on the pylon redesign</dd></div>
+<div><dt>Best result</dt><dd>35th of 112 teams in 2025, with two of three flight missions completed</dd></div>
+</dl>
+
+<section class="part">
+<h2>Problem</h2>
+<div>
+<p>The aircraft had to carry a test glider and external fuel bottles, then release the glider in flight. The structure had to hold those loads, stay light, and be something we could build ourselves.</p><figure>
+<a class="zoom" href="img/ursa-ground.webp"><img src="img/ursa-ground.webp" width="2000" height="1196" alt="Ursa Major on the ground in the desert, with bottles held under the wings" loading="lazy"></a>
+<figcaption>Ursa Major with fuel bottles on its pylons.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="part">
+<h2>What I did</h2>
+<div>
+<div class="item">
+<h3>Modeled the airframe</h3>
+<p>I modeled the fuselage, wing and tail in SolidWorks. The fuselage is a fiberglass shell with birch firewalls and a carbon fiber tail boom. The wing has 22 ribs and two carbon fiber spars.</p><figure class="sheet">
+<a class="zoom" href="img/ursa-cad.webp"><img src="img/ursa-cad.webp" width="1500" height="902" alt="CAD model of the full aircraft with the ribs showing" loading="lazy"></a>
+<figcaption>The full CAD model.</figcaption>
+</figure><div class="pair"><figure class="sheet">
+<a class="zoom" href="img/ursa-fuselage.webp"><img src="img/ursa-fuselage.webp" width="1199" height="778" alt="CAD model of the fuselage, landing gear and tail boom" loading="lazy"></a>
+<figcaption>Fuselage and tail boom.</figcaption>
+</figure><figure class="sheet">
+<a class="zoom" href="img/ursa-tail.webp"><img src="img/ursa-tail.webp" width="1146" height="711" alt="CAD model of the horizontal and vertical tail" loading="lazy"></a>
+<figcaption>Tail.</figcaption>
+</figure></div>
+</div>
+<div class="item">
+<h3>Made it buildable</h3>
+<div class="beside">
+<div>
+<p>The ribs, firewalls and build jigs were laser cut from my CAD. One jig held the wing at about 2 degrees while it was fastened, so the angle came from the tool and not from someone's eye.</p>
+</div>
+<figure class="sheet">
+<a class="zoom" href="img/ursa-wing.webp"><img src="img/ursa-wing.webp" width="1257" height="564" alt="CAD model of the wing with 22 ribs and two spars" loading="lazy"></a>
+<figcaption>The wing, with its laser-cut ribs.</figcaption>
+</figure>
+</div>
+</div>
+<div class="item">
+<h3>Ran the FEA</h3>
+<p>I checked the main load cases in SolidWorks. Stresses came out low everywhere, so there was weight we could have taken out. All of these are simulated, and the strengths are published values, not tests of our own layup.</p><div class="table"><table>
+<thead><tr><th>Part</th><th>Load</th><th>Peak stress</th><th>Compared with</th></tr></thead>
+<tbody>
+<tr><td>Motor mount</td><td>Static thrust at takeoff</td><td>0.732 MPa</td><td>Far below plywood and fiberglass strength</td></tr>
+<tr><td>Fuselage</td><td>Wing load in a turn</td><td>18.58 MPa</td><td>About 1/28 of E-glass ultimate strength</td></tr>
+<tr><td>Wing spar</td><td>Lift at a 2.5 load factor</td><td>40.46 MPa, 4.14 mm at the tip</td><td>About a tenth of the 400 MPa carbon fiber yield</td></tr>
+</tbody>
+</table></div><figure class="sheet">
+<a class="zoom" href="img/ursa-wing-fea.webp"><img src="img/ursa-wing-fea.webp" width="1464" height="462" alt="FEA plot of the wing bending, with the most movement at the tips" loading="lazy"></a>
+<figcaption>Wing deflection at a 2.5 load factor. Simulated, drawn at 10 times scale.</figcaption>
+</figure><div class="pair"><figure class="sheet">
+<a class="zoom" href="img/ursa-mount-fea.webp"><img src="img/ursa-mount-fea.webp" width="1264" height="648" alt="FEA stress plot of the fuselage under motor thrust, with the highest stress at the nose" loading="lazy"></a>
+<figcaption>Motor thrust on the mount and nose. Simulated.</figcaption>
+</figure><figure class="sheet">
+<a class="zoom" href="img/ursa-fuselage-fea.webp"><img src="img/ursa-fuselage-fea.webp" width="1059" height="559" alt="FEA stress plot of the fuselage, with the highest stress along the top edge of the hatch" loading="lazy"></a>
+<figcaption>Fuselage under wing load. Simulated.</figcaption>
+</figure></div>
+</div>
+<div class="item">
+<h3>Checked the wing by hand</h3>
+<div class="beside">
+<div>
+<p>I also worked out the wing deflection by hand, treating each half as a beam with an elliptical lift distribution. I got 4.59 mm from lift alone, and 2.72 mm with the bottles pulling down on it.</p>
+<p>It assumes a 5 kg aircraft and no 2.5 load factor, so it isn't the same case as the FEA and I don't compare the two.</p>
+</div>
+<figure class="sheet">
+<a class="zoom" href="img/ursa-wing-hand.webp"><img src="img/ursa-wing-hand.webp" width="1258" height="1623" alt="Handwritten wing deflection calculation using an elliptical lift distribution" loading="lazy"></a>
+<figcaption>My hand calculation.</figcaption>
+</figure>
+</div>
+</div>
+<div class="item">
+<h3>Redesigned the pylons a week before the competition</h3>
+<p>The pylons hold the fuel bottles under the wing. I had handed them to a group in my subteam. About a week before the competition, after our report was in, we found that their clamps broke a rule: the opening they left in the wing covering didn't count as an intact wing.</p>
+<p>I worked with them to find a solution. We replaced the clamps with a glued mount and added a 3D-printed spring that closes the opening when the pylon comes off. The FEA gave a 0.63 MPa peak under 15 N, which is one full bottle at a 2.5 load factor. I glued and assembled them myself, and they worked at the competition.</p><div class="pair"><figure>
+<a class="zoom" href="img/ursa-pylon.webp"><img src="img/ursa-pylon.webp" width="1400" height="1867" alt="The finished black 3D-printed pylon held in one hand, with a round bottle clamp at the bottom" loading="lazy"></a>
+<figcaption>The finished pylon.</figcaption>
+</figure><figure>
+<a class="zoom" href="img/ursa-springs.webp"><img src="img/ursa-springs.webp" width="1400" height="1265" alt="The pylon parts from above, with the hidden springs drawn in red" loading="lazy"></a>
+<figcaption>The springs inside it, drawn in red.</figcaption>
+</figure></div><figure class="mid sheet">
+<a class="zoom" href="img/ursa-pylon-fea.webp"><img src="img/ursa-pylon-fea.webp" width="1500" height="948" alt="FEA stress plot of the pylon, with the highest stress near the bottle mount" loading="lazy"></a>
+<figcaption>Pylon FEA, 15 N load. Simulated.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="part">
+<h2>Result</h2>
+<div>
+<figure style="margin-top: 0">
+<figcaption style="max-width: none"><strong class="finding">35th of 112 teams in 2025</strong></figcaption>
+<div role="img" aria-label="112 marks in a row, one per ranked team, with the 35th picked out">
+<div class="teams"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="us"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="ends"><span>1st</span><span>112th</span></div>
+</div>
+</figure><div style="height: 24px"></div><p>Ursa Major completed two of the three flight missions. It flew the third too, but ran slightly over the time limit, so it didn't count.</p>
+<p>Getting there wasn't smooth. The first prototype flew steadily for 25 seconds, then lost its receiver connection and crashed. The team moved the antenna and reinforced the electronics mount before building the final aircraft. The year before, in 2024, the team finished 19th of 107.</p><div class="pair"><figure>
+<a class="zoom" href="img/ursa-team.webp"><img src="img/ursa-team.webp" width="1800" height="1196" alt="The Design/Build/Fly team standing in the desert behind Ursa Major" loading="lazy"></a>
+<figcaption>The team with Ursa Major.</figcaption>
+</figure><figure>
+<a class="zoom" href="img/ursa-runway.webp"><img src="img/ursa-runway.webp" width="1587" height="1037" alt="A teammate leaning over Ursa Major on the runway, with desert mountains behind" loading="lazy"></a>
+<figcaption>Getting ready on the runway.</figcaption>
+</figure></div>
+</div>
+</section>
+
+<section class="part">
+<h2>What I'd change</h2>
+<div>
+<ul>
+<li>Test samples of our own layup instead of relying on published strengths.</li>
+<li>Load the FEA at the wing bolts, where the force really goes in.</li>
+<li>Take weight out of the parts with the lowest stress.</li>
+<li>Check every part against the rules before the report goes in, not after.</li>
+</ul><p>I'm now Administrative President of the team.</p>
+</div>
+</section>
+
+<section class="others">
+<h2>Other projects</h2>
+<div class="cards">
+<article class="card">
+<div class="pic"><img src="img/rig-poster.webp" width="1180" height="664" alt="The rocket rig in its clear case. Someone flies it with the joystick, then the controller takes over and holds it upright." loading="lazy"></div>
+<div>
+<h3><a href="rig.html">Thrust vector control rig</a></h3>
+<p>A ducted fan on a servo gimbal balances a rocket that falls over without it. Fly it with a joystick, or let the controller do it.</p>
+<p class="best">5 of 5 recoveries from a 30 degree lean, 1.2 seconds on average (measured)</p>
+</div>
+</article>
+<article class="card">
+<div class="pic"><img src="img/mortar-card.webp" width="1200" height="900" alt="A mortar cube cracked open after a strength test" loading="lazy"></div>
+<div>
+<h3><a href="mortar.html">Mortar with a phase change material</a></h3>
+<p>Swapping some of the cement for biochar that holds a material that soaks up heat as it melts. Summer research, 2025.</p>
+<p class="best">7-day strength fell from 37.35 to 25.28 MPa with 6% swapped (measured)</p>
+</div>
+</article>
+<article class="card">
+<div class="pic"><img src="img/didion-card.webp" width="1200" height="900" alt="Alec in a hard hat and safety vest on a walkway above the mill" loading="lazy"></div>
+<div>
+<h3><a href="didion.html">Didion mill internship</a></h3>
+<p>Mill Engineering Intern in Cambria, Wisconsin, summer 2026.</p>
+<p class="best">Added an interlock that stops the feed when a duct blocks</p>
+</div>
+</article>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">
+<strong>Alec Garcia-Caceres</strong>
+<nav class="links" aria-label="Contact">
+<a href="Alec-Garcia-Caceres-Resume.pdf">Resume (PDF)</a>
+<a href="https://linkedin.com/in/alec-gc">LinkedIn</a>
+<a href="mailto:alec.garcia.caceres@gmail.com">alec.garcia.caceres@gmail.com</a>
+</nav>
+</div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
