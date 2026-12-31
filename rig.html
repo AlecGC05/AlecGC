@@ -13,10 +13,12 @@
 <link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/arrive.js"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap bar">
+<header class="bar">
+<div class="wrap">
 <a href="index.html">Alec Garcia-Caceres</a>
 <nav class="links" aria-label="Main">
 <a href="index.html#projects">Projects</a>
@@ -24,6 +26,7 @@
 <a href="https://linkedin.com/in/alec-gc">LinkedIn</a>
 <span class="mail"><button type="button" data-email="alec.garcia.caceres@gmail.com">Email</button><span role="status"></span></span>
 </nav>
+</div>
 </header>
 <main id="main" class="wrap">
 <div class="top">
@@ -44,7 +47,28 @@
 <div><dt>Best result</dt><dd>5 of 5 recoveries from a 30 degree lean, 1.2 seconds on average (measured)</dd></div>
 </dl>
 
-<section class="part">
+<div class="parts">
+<nav class="toc" aria-label="On this page">
+<ul>
+<li><a href="#try-it">Try it</a></li>
+<li><a href="#problem">Problem</a></li>
+<li><a href="#what-i-did">What I did</a><div><ul>
+<li><a href="#drew-the-original-concept">Drew the original concept</a></li>
+<li><a href="#showed-why-it-falls-over">Showed why it falls over</a></li>
+<li><a href="#simulated-the-controller">Simulated the controller</a></li>
+<li><a href="#sized-the-servo-by-speed">Sized the servo by speed</a></li>
+<li><a href="#found-out-the-fan-was-weak">Found out the fan was weak</a></li>
+<li><a href="#dealt-with-the-cables">Dealt with the cables</a></li>
+<li><a href="#checked-the-fan-bracket">Checked the fan bracket</a></li>
+<li><a href="#checked-the-pivot-pin">Checked the pivot pin</a></li>
+<li><a href="#designed-the-exhibit-screen">Designed the exhibit screen</a></li>
+</ul></div></li>
+<li><a href="#result">Result</a></li>
+<li><a href="#what-id-change">What I'd change</a></li>
+</ul>
+</nav>
+<div>
+<section class="part" id="try-it">
 <h2>Try it</h2>
 <div>
 <p>This is a simulation of our rig. The rocket starts out leaning on its guard, just like the real one. Swing the fan to stand it up, then keep it within 10 degrees of upright. Drag the joystick, or hold the left and right arrow keys.</p>
@@ -85,7 +109,7 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="problem">
 <h2>Problem</h2>
 <div>
 <div class="beside">
@@ -102,10 +126,10 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="what-i-did">
 <h2>What I did</h2>
 <div>
-<div class="item">
+<div class="item" id="drew-the-original-concept">
 <h3>Drew the original concept</h3>
 <div class="beside">
 <div>
@@ -117,7 +141,7 @@
 </figure>
 </div>
 </div>
-<div class="item">
+<div class="item" id="showed-why-it-falls-over">
 <h3>Showed why it falls over</h3>
 <p>I drew the free-body diagram, derived the equation of motion, and linearized it into a transfer function from fan angle to tilt. One pole sits on the unstable side, so the rocket can't stand without control. This first model treats the rocket as a point mass and leaves out the cables.</p><div class="pair"><figure class="sheet">
 <a class="zoom" href="img/rig-fbd.webp"><img src="img/rig-fbd.webp" width="822" height="1029" alt="Handwritten free-body diagram of the tilted rocket with the equation of motion below it" loading="lazy"></a>
@@ -127,14 +151,14 @@
 <figcaption>The linearized model and its poles.</figcaption>
 </figure></div>
 </div>
-<div class="item">
+<div class="item" id="simulated-the-controller">
 <h3>Simulated the controller</h3>
 <p>I built a MATLAB simulation to see how each gain changes the response before we tuned on hardware. We finished the tuning on the rig, and the final gains are different from the simulated ones.</p><figure class="mid sheet">
 <a class="zoom" href="img/rig-simulation.webp"><img src="img/rig-simulation.webp" width="1167" height="916" alt="MATLAB plot of the simulated rocket returning to upright from an 11.5 degree tip, with the fan angle below" loading="lazy"></a>
 <figcaption>Simulated: recovery from an 11.5 degree tip. The inputs were estimates, not measurements of our rig.</figcaption>
 </figure>
 </div>
-<div class="item">
+<div class="item" id="sized-the-servo-by-speed">
 <h3>Sized the servo by speed</h3>
 <div class="beside">
 <div>
@@ -146,7 +170,7 @@
 </figure>
 </div>
 </div>
-<div class="item">
+<div class="item" id="found-out-the-fan-was-weak">
 <h3>Found out the fan was weak</h3>
 <p>I had the idea to put the fan on a kitchen scale, in a motor casing I 3D printed, and we worked through the test together. The fan made only 17 to 18% of its listed thrust. The stand was makeshift and boxed in the airflow, so the real number may be higher.</p>
 <p>After that I let the fan swing further, from 24 to 90 degrees, and raised the gains: Kp from 2 to 8 and Kd from 0.2 to 0.6. The final gains on the rig are Kp 7, Ki 1 and Kd 0.6.</p><div class="halves"><div class="bars" role="img" aria-label="Measured against listed thrust. At 50% throttle, 104 grams measured and 600 grams listed. At 60% throttle, 140 grams measured and 760 grams listed.">
@@ -162,7 +186,7 @@
 <figcaption>My readings.</figcaption>
 </figure></div></div>
 </div>
-<div class="item">
+<div class="item" id="dealt-with-the-cables">
 <h3>Dealt with the cables</h3>
 <div class="beside">
 <div>
@@ -174,7 +198,7 @@
 </figure>
 </div>
 </div>
-<div class="item">
+<div class="item" id="checked-the-fan-bracket">
 <h3>Checked the fan bracket</h3>
 <p>I designed the first bracket, and it snapped at the servo pocket during assembly. A teammate designed the final one, building on mine. It's 66% lighter in CAD, 26.3 g down from 76.6 g.</p>
 <p>I ran the FEA on both under 4 N of thrust, more than our fan could make. The peak stress went up from 0.47 to 1.69 MPa and moved to the arm. Both keep a factor of safety over 10 against 25 MPa, a conservative strength for printed PLA.</p><div class="pair"><figure>
@@ -185,7 +209,7 @@
 <figcaption>Final bracket, my teammate's. Simulated.</figcaption>
 </figure></div>
 </div>
-<div class="item">
+<div class="item" id="checked-the-pivot-pin">
 <h3>Checked the pivot pin</h3>
 <p>The printed pin carries the whole rocket. A teammate designed it and I ran the FEA, which gave a 2.135 MPa peak under a 4 N load. The rocket weighs 5.7 N in CAD. Scaled to that, the peak is about 3 MPa, for a factor of safety of about 8.</p>
 <p>I also worked it by hand. My page uses slightly different dimensions, so the values differ, but the highest stress lands in the same place.</p><div class="pair"><figure>
@@ -196,7 +220,7 @@
 <figcaption>My hand calculation.</figcaption>
 </figure></div>
 </div>
-<div class="item">
+<div class="item" id="designed-the-exhibit-screen">
 <h3>Designed the exhibit screen</h3>
 <p>I designed the start menu, the live graphs and the results page. I also helped with the firmware, mostly the tuning. The controller reads the tilt 200 times a second and updates the servo every 20 ms.</p><figure class="mid">
 <a class="zoom" href="img/rig-menu.webp"><img src="img/rig-menu.webp" width="1400" height="875" alt="The start menu with four choices: How it works, You fly, Computer flies, and You vs computer" loading="lazy"></a>
@@ -206,7 +230,7 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="result">
 <h2>Result</h2>
 <div>
 <strong class="finding">5 of 5 recoveries, 1.2 seconds on average</strong>
@@ -225,7 +249,7 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="what-id-change">
 <h2>What I'd change</h2>
 <div>
 <ul>
@@ -239,6 +263,8 @@
 </figure><p style="margin-top: 28px">There is more in the <a href="https://alecgc05.github.io/tvc-showcase/">full project showcase</a>.</p>
 </div>
 </section>
+</div>
+</div>
 
 <section class="others">
 <h2>Other projects</h2>

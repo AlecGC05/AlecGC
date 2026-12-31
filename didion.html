@@ -13,10 +13,12 @@
 <link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/arrive.js"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap bar">
+<header class="bar">
+<div class="wrap">
 <a href="index.html">Alec Garcia-Caceres</a>
 <nav class="links" aria-label="Main">
 <a href="index.html#projects">Projects</a>
@@ -24,6 +26,7 @@
 <a href="https://linkedin.com/in/alec-gc">LinkedIn</a>
 <span class="mail"><button type="button" data-email="alec.garcia.caceres@gmail.com">Email</button><span role="status"></span></span>
 </nav>
+</div>
 </header>
 <main id="main" class="wrap">
 <div class="top">
@@ -42,10 +45,24 @@
 <div><dt>Best result</dt><dd>An interlock that stops the feed when a duct blocks, checked against live process data</dd></div>
 </dl>
 
-<section class="part">
+<div class="parts">
+<nav class="toc" aria-label="On this page">
+<ul>
+<li><a href="#what-i-did">What I did</a><div><ul>
+<li><a href="#stopped-a-hopper-from-overfilling">Stopped a hopper from overfilling</a></li>
+<li><a href="#led-a-project-to-keep-a-bin-flowing">Led a project to keep a bin flowing</a></li>
+<li><a href="#worked-out-how-to-slow-an-oversized-airlock">Worked out how to slow an oversized airlock</a></li>
+<li><a href="#replaced-a-switch-that-kept-wearing-out">Replaced a switch that kept wearing out</a></li>
+<li><a href="#made-the-cooling-water-visible">Made the cooling water visible</a></li>
+</ul></div></li>
+<li><a href="#what-id-change">What I'd change</a></li>
+</ul>
+</nav>
+<div>
+<section class="part" id="what-i-did">
 <h2>What I did</h2>
 <div>
-<div class="item">
+<div class="item" id="stopped-a-hopper-from-overfilling">
 <h3>Stopped a hopper from overfilling</h3>
 <div class="beside">
 <div>
@@ -62,7 +79,7 @@
 <figcaption>Live process data. Circled: the pressure drops and the motor shuts off, then both come back.</figcaption>
 </figure>
 </div>
-<div class="item">
+<div class="item" id="led-a-project-to-keep-a-bin-flowing">
 <h3>Led a project to keep a bin flowing</h3>
 <p><strong>Problem.</strong> Material kept bridging in a storage bin. Operators had to clear it by hand, and that held up railcar loading.</p>
 <p><strong>What I did.</strong> I led the project to replace the bin's fluidizers with an AirSweep system, which uses bursts of compressed air. I wrote the proposal, handled the change paperwork, and was the contact for the vendor and the trades. The vendor drew the <span class='nowrap'>six-unit</span> layout from dimensions I gave them.</p>
@@ -74,7 +91,7 @@
 <figcaption>AirSweep units mounted on the bin, before the air lines were connected.</figcaption>
 </figure></div>
 </div>
-<div class="item">
+<div class="item" id="worked-out-how-to-slow-an-oversized-airlock">
 <h3>Worked out how to slow an oversized airlock</h3>
 <div class="beside">
 <div>
@@ -87,7 +104,7 @@
 </figure>
 </div>
 </div>
-<div class="item">
+<div class="item" id="replaced-a-switch-that-kept-wearing-out">
 <h3>Replaced a switch that kept wearing out</h3>
 <p><strong>Problem.</strong> Product had worn down a flow switch, and it was giving false alarms.</p>
 <p><strong>What I did.</strong> I replaced it with a pressure transmitter that product can't damage.</p><div class="pair small keep"><figure>
@@ -98,7 +115,7 @@
 <figcaption>The new transmitter.</figcaption>
 </figure></div>
 </div>
-<div class="item">
+<div class="item" id="made-the-cooling-water-visible">
 <h3>Made the cooling water visible</h3>
 <div class="beside">
 <div>
@@ -115,13 +132,15 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="what-id-change">
 <h2>What I'd change</h2>
 <div>
 <p>Shortly before the bin crew was due to start, I found that piping and fittings were missing, and the spares we had weren't the right sizes or quantities. I worked out a piping plan with the site manager, and we ordered the rest.</p>
 <p>Next time I'd confirm that every part exists in the right size and quantity before the crew is scheduled.</p>
 </div>
 </section>
+</div>
+</div>
 
 <section class="others">
 <h2>Other projects</h2>

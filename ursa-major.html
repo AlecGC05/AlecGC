@@ -13,10 +13,12 @@
 <link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/arrive.js"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap bar">
+<header class="bar">
+<div class="wrap">
 <a href="index.html">Alec Garcia-Caceres</a>
 <nav class="links" aria-label="Main">
 <a href="index.html#projects">Projects</a>
@@ -24,6 +26,7 @@
 <a href="https://linkedin.com/in/alec-gc">LinkedIn</a>
 <span class="mail"><button type="button" data-email="alec.garcia.caceres@gmail.com">Email</button><span role="status"></span></span>
 </nav>
+</div>
 </header>
 <main id="main" class="wrap">
 <div class="top">
@@ -42,7 +45,23 @@
 <div><dt>Best result</dt><dd>35th of 112 teams in 2025, with two of three flight missions completed</dd></div>
 </dl>
 
-<section class="part">
+<div class="parts">
+<nav class="toc" aria-label="On this page">
+<ul>
+<li><a href="#problem">Problem</a></li>
+<li><a href="#what-i-did">What I did</a><div><ul>
+<li><a href="#modeled-the-airframe">Modeled the airframe</a></li>
+<li><a href="#made-it-buildable">Made it buildable</a></li>
+<li><a href="#ran-the-fea">Ran the FEA</a></li>
+<li><a href="#checked-the-wing-by-hand">Checked the wing by hand</a></li>
+<li><a href="#redesigned-the-pylons-a-week-before-the-competition">Redesigned the pylons a week before the competition</a></li>
+</ul></div></li>
+<li><a href="#result">Result</a></li>
+<li><a href="#what-id-change">What I'd change</a></li>
+</ul>
+</nav>
+<div>
+<section class="part" id="problem">
 <h2>Problem</h2>
 <div>
 <p>The aircraft had to carry a test glider and external fuel bottles, then release the glider in flight. The structure had to hold those loads, stay light, and be something we could build ourselves.</p><figure>
@@ -52,10 +71,10 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="what-i-did">
 <h2>What I did</h2>
 <div>
-<div class="item">
+<div class="item" id="modeled-the-airframe">
 <h3>Modeled the airframe</h3>
 <p>I modeled the fuselage, wing and tail in SolidWorks. The fuselage is a fiberglass shell with birch firewalls and a carbon fiber tail boom. The wing has 22 ribs and two carbon fiber spars.</p><figure class="sheet">
 <a class="zoom" href="img/ursa-cad.webp"><img src="img/ursa-cad.webp" width="1500" height="902" alt="CAD model of the full aircraft with the ribs showing" loading="lazy"></a>
@@ -68,7 +87,7 @@
 <figcaption>Tail.</figcaption>
 </figure></div>
 </div>
-<div class="item">
+<div class="item" id="made-it-buildable">
 <h3>Made it buildable</h3>
 <div class="beside">
 <div>
@@ -80,7 +99,7 @@
 </figure>
 </div>
 </div>
-<div class="item">
+<div class="item" id="ran-the-fea">
 <h3>Ran the FEA</h3>
 <p>I checked the main load cases in SolidWorks. Stresses came out low everywhere, so there was weight we could have taken out. All of these are simulated, and the strengths are published values, not tests of our own layup.</p><div class="table"><table>
 <thead><tr><th>Part</th><th>Load</th><th>Peak stress</th><th>Compared with</th></tr></thead>
@@ -100,7 +119,7 @@
 <figcaption>Fuselage under wing load. Simulated.</figcaption>
 </figure></div>
 </div>
-<div class="item">
+<div class="item" id="checked-the-wing-by-hand">
 <h3>Checked the wing by hand</h3>
 <div class="beside">
 <div>
@@ -113,7 +132,7 @@
 </figure>
 </div>
 </div>
-<div class="item">
+<div class="item" id="redesigned-the-pylons-a-week-before-the-competition">
 <h3>Redesigned the pylons a week before the competition</h3>
 <p>The pylons hold the fuel bottles under the wing. I had handed them to a group in my subteam. About a week before the competition, after our report was in, we found that their clamps broke a rule: the opening they left in the wing covering didn't count as an intact wing.</p>
 <p>I worked with them to find a solution. We replaced the clamps with a glued mount and added a 3D-printed spring that closes the opening when the pylon comes off. The FEA gave a 0.63 MPa peak under 15 N, which is one full bottle at a 2.5 load factor. I glued and assembled them myself, and they worked at the competition.</p><div class="pair"><figure>
@@ -130,7 +149,7 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="result">
 <h2>Result</h2>
 <div>
 <figure style="margin-top: 0">
@@ -150,7 +169,7 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="what-id-change">
 <h2>What I'd change</h2>
 <div>
 <ul>
@@ -161,6 +180,8 @@
 </ul><p>I'm now Administrative President of the team.</p>
 </div>
 </section>
+</div>
+</div>
 
 <section class="others">
 <h2>Other projects</h2>

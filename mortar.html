@@ -13,10 +13,12 @@
 <link rel="preload" href="fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/arrive.js"></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap bar">
+<header class="bar">
+<div class="wrap">
 <a href="index.html">Alec Garcia-Caceres</a>
 <nav class="links" aria-label="Main">
 <a href="index.html#projects">Projects</a>
@@ -24,6 +26,7 @@
 <a href="https://linkedin.com/in/alec-gc">LinkedIn</a>
 <span class="mail"><button type="button" data-email="alec.garcia.caceres@gmail.com">Email</button><span role="status"></span></span>
 </nav>
+</div>
 </header>
 <main id="main" class="wrap">
 <div class="top">
@@ -42,7 +45,22 @@
 <div><dt>Main result</dt><dd>7-day strength fell from 37.35 to 25.28 MPa with 6% of the cement replaced (measured)</dd></div>
 </dl>
 
-<section class="part">
+<div class="parts">
+<nav class="toc" aria-label="On this page">
+<ul>
+<li><a href="#problem">Problem</a></li>
+<li><a href="#what-i-did">What I did</a><div><ul>
+<li><a href="#made-the-material">Made the material</a></li>
+<li><a href="#mixed-and-cast-four-mixes">Mixed and cast four mixes</a></li>
+<li><a href="#crushed-cubes-to-measure-strength">Crushed cubes to measure strength</a></li>
+<li><a href="#measured-electrical-resistivity">Measured electrical resistivity</a></li>
+</ul></div></li>
+<li><a href="#result">Result</a></li>
+<li><a href="#what-id-change">What I'd change</a></li>
+</ul>
+</nav>
+<div>
+<section class="part" id="problem">
 <h2>Problem</h2>
 <div>
 <div class="beside">
@@ -58,14 +76,14 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="what-i-did">
 <h2>What I did</h2>
 <div>
-<div class="item">
+<div class="item" id="made-the-material">
 <h3>Made the material</h3>
 <p>I dried and sieved the biochar, stirred it into a warm PEG solution for two hours, and drew off the extra liquid with a vacuum. Then it dried in a vacuum oven for two days.</p>
 </div>
-<div class="item">
+<div class="item" id="mixed-and-cast-four-mixes">
 <h3>Mixed and cast four mixes</h3>
 <p>I mixed mortar with 0, 2, 4 and 6% of the cement replaced. Each mix was cast into cubes for the strength test and cylinders for the electrical tests, then cured in a humid chamber.</p><div class="trio"><figure>
 <a class="zoom" href="img/mortar-mix-dry.webp"><img src="img/mortar-mix-dry.webp" width="1100" height="1467" alt="Dry mortar ingredients turning in a steel mixer bowl" loading="lazy"></a>
@@ -81,7 +99,7 @@
 <figcaption>Labeled samples, out of their molds.</figcaption>
 </figure>
 </div>
-<div class="item">
+<div class="item" id="crushed-cubes-to-measure-strength">
 <h3>Crushed cubes to measure strength</h3>
 <p>I pressed cubes from each mix until they broke, after 3 days and after 7 days. The peak load tells you the compressive strength.</p><div class="trio"><figure>
 <a class="zoom" href="img/mortar-press.webp"><img src="img/mortar-press.webp" width="1100" height="1467" alt="A mortar cube between two steel plates in the testing machine" loading="lazy"></a>
@@ -94,7 +112,7 @@
 <figcaption>Another cube after its test.</figcaption>
 </figure></div>
 </div>
-<div class="item">
+<div class="item" id="measured-electrical-resistivity">
 <h3>Measured electrical resistivity</h3>
 <div class="beside">
 <div>
@@ -109,7 +127,7 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="result">
 <h2>Result</h2>
 <div>
 <strong class="finding">Replacing cement made it weaker</strong>
@@ -126,7 +144,7 @@
 </div>
 </section>
 
-<section class="part">
+<section class="part" id="what-id-change">
 <h2>What I'd change</h2>
 <div>
 <ul>
@@ -136,6 +154,8 @@
 </ul>
 </div>
 </section>
+</div>
+</div>
 
 <section class="others">
 <h2>Other projects</h2>

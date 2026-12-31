@@ -185,6 +185,7 @@
   }
 
   // The graph is laid out at the size it is shown, so its lettering stays readable on a phone.
+  let waiting = false;                                       // the real run is not drawn until you reach it
   function graph() {
     const plot = $('graph'), W = plot.clientWidth, H = plot.clientHeight;
     const you = turns.you || [], pc = turns.computer || [];
@@ -197,7 +198,7 @@
     const gap = span === 10 ? 2 : span / 3;
     for (let t = 0; t <= span; t += gap) art += `<text x="${x(t)}" y="${H - 6}" text-anchor="${!t ? 'start' : t === span ? 'end' : 'middle'}">${t} s</text>`;
     if (mode === 'both') art += `<path class="zero" d="M${x(15)} 12V${H - 30}"/>`;
-    if (mode === 'computer') art += `<path class="real" d="${path(MEASURED.map((d, i) => [i / 20, d]))}"/>`;
+    if (mode === 'computer' && !(waiting && phase === 'rest')) art += `<path class="real" d="${path(MEASURED.map((d, i) => [i / 20, d]))}"/>`;
     if (you.length) art += `<path class="you" d="${trace(you, 0)}"/>`;
     if (pc.length) art += `<path class="pc" d="${trace(pc, mode === 'both' ? 15 : 0)}"/>`;
     plot.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -237,6 +238,20 @@
   }
 
   root.hidden = false;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    // The first time the graph is on screen, trace the run logged by the real rig.
+    waiting = true;
+    new IntersectionObserver((entries, watch) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      watch.disconnect(); waiting = false;
+      if (phase !== 'rest') return;
+      draw();
+      const run = $('graph').querySelector('.real');
+      if (!run) return;
+      const length = run.getTotalLength();
+      run.animate([{ strokeDasharray: `0 ${length}` }, { strokeDasharray: `${length} ${length}` }], { duration: 1800, easing: 'ease-in-out' });
+    }, { threshold: 0.6 }).observe($('graph'));
+  }
   draw();
   addEventListener('resize', draw);
 }
